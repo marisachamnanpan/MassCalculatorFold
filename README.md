@@ -11,7 +11,7 @@ flowchart LR
   P1["<b>Phase 1</b><br/>Trust and easy entry"] --> P2["<b>Phase 2</b><br/>See the data"] --> P3["<b>Phase 3</b><br/>Save and share"]
 ```
 
-Build each phase on the web first, then bring what works to iPhone.
+Build each phase in the iPhone app first. The web app is not a priority for now.
 
 ## Why change it?
 
@@ -44,7 +44,7 @@ On a phone, keep the mass and fit label visible while peaks are edited.
 
 | ☐ | Task | Done when |
 |---|---|---|
-| ☐ | **1.0 Settings file** | Both apps read their limits from [`massspecjudgment.json`](#settings-file-task-10), with no limits written in the code |
+| ☐ | **1.0 Settings file** | The iPhone app reads its limits from [`massspecjudgment.json`](#settings-file-task-10), with no limits written in the code. The web app follows later |
 | ☐ | **1.1 Fit label** | Every result shows Good, Check or Poor using the [proposed limits](#proposed-limits), with a short reason, and words and an icon as well as colour |
 | ☐ | **1.2 Worst-fitting peak** | The typo test points to peak 3 |
 | ☐ | **1.3 Missing-peak warning** | The left-out peak test suggests a peak near m/z 1290 |
@@ -148,6 +148,11 @@ Keep the limits in `massspecjudgment.json`, so they can be changed without editi
     "minPeaks": 3,
     "maxPpm": 100,
     "minImprovementRatio": 5
+  },
+  "worstPeak": {
+    "minPeaks": 4,
+    "maxPpm": 100,
+    "minImprovementRatio": 5
   }
 }
 ```
@@ -160,7 +165,7 @@ flowchart LR
 
 | Rule | Detail |
 |---|---|
-| **Same values in both apps** | Each app needs its own copy. Add a check that the two files are identical. |
+| **Same values in both apps** | Once the web app uses the limits too, it needs its own copy. Add a check that the two files are identical. |
 | **Web** | Load it with `fetch`. Add it to `FILES` in `sw.js`, and change the `CACHE` version whenever a limit changes. |
 | **iPhone** | Put it in the `ESIprot` folder, which Xcode bundles automatically. A changed limit needs a new build of the app. |
 | **Check it on load** | All values must be positive numbers, and `goodMaxPpm` must be lower than `checkMaxPpm`. |
@@ -204,6 +209,10 @@ Suggest a missing peak only when all of these are true:
 - the result isn't already Good
 - allowing one gap brings the SD to 100 ppm or less
 - allowing one gap makes the SD at least 5× smaller
+
+### Worst-fitting peak (task 1.2)
+
+Point to one peak as a likely typo only when no missing peak was found and leaving that peak out, with its charge position kept, meets the `worstPeak` limits. With only 3 peaks, two would remain, which is too few to say which one is wrong.
 
 ### Commas in numbers (task 1.4)
 
