@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+<title>ESIprot</title>
+<meta name="description" content="Protein molecular weight from ESI-MS peaks. Works offline.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ESIprot">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>ESIprot</h1>
+<main>
+  <form id="form" class="pane" novalidate>
+    <h2>Peaks (m/z)</h2>
+    <div class="card" id="peaks"></div>
+    <p class="note">Enter neighbouring charge states from lowest to highest m/z, with none skipped. Leave unused boxes empty.</p>
+    <h2>Charge of peak 1</h2>
+    <div class="card">
+      <label class="row"><span>Minimum</span><input id="min" inputmode="numeric" autocomplete="off" value="1"></label>
+      <label class="row"><span>Maximum</span><input id="max" inputmode="numeric" autocomplete="off" value="100"></label>
+    </div>
+    <h2>Actions</h2>
+    <div class="card floating">
+      <button class="main" type="submit">Calculate MW</button>
+      <button type="button" id="example">Use example peaks</button>
+    </div>
+    <div class="card clear">
+      <button type="button" id="clear" class="danger">Clear</button>
+    </div>
+  </form>
+  <section id="results" class="pane" aria-live="polite">
+    <p id="empty">Enter peaks, then tap Calculate MW.</p>
+    <p id="problem" class="card" hidden></p>
+    <div id="output" hidden>
+      <h2>Result</h2>
+      <div class="card">
+        <div class="row strong"><span>Molecular weight</span><span class="value" id="mass"></span></div>
+        <div class="row"><span>Std. deviation</span><span class="value" id="deviation"></span></div>
+      </div>
+      <h2>By peak</h2>
+      <ul class="card" id="byPeak"></ul>
+    </div>
+  </section>
+  <section class="pane about">
+    <h2>About</h2>
+    <div class="card">
+      <a href="https://doi.org/10.1002/rcm.4384" target="_blank" rel="noopener">Winkler R. (2010), Rapid Commun. Mass Spectrom. 24:285–294</a>
+      <a href="https://codeberg.org/LabABI/ESIprot" target="_blank" rel="noopener">Original ESIprot source code</a>
+      <a href="LICENSE.txt" target="_blank">License (GPLv3)</a>
+    </div>
+    <p class="note" id="offline" role="status">Saving for offline use…</p>
+    <p class="note">Unofficial web version of ESIprot 1.1 by Robert Winkler. Calculations happen on this device, and your values are stored only here.</p>
+  </section>
+</main>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

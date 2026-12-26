@@ -1,0 +1,39 @@
+:root { color-scheme: light dark; --bg:#f2f2f7; --card:#fff; --text:#000; --sub:#6c6c70; --line:#d8d8dc; --tint:#0066d6; --red:#c9281e; }
+@media (prefers-color-scheme: dark) { :root { --bg:#000; --card:#1c1c1e; --text:#fff; --sub:#a1a1a8; --line:#38383a; --tint:#4da3ff; --red:#ff6961; } }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-bottom:80px; }
+body { margin:0; background:var(--bg); color:var(--text); font:17px/1.35 -apple-system, system-ui, sans-serif;
+  padding: max(12px, env(safe-area-inset-top)) env(safe-area-inset-right) max(20px, env(safe-area-inset-bottom)) env(safe-area-inset-left); }
+h1 { font-size:32px; margin:8px 16px 0; }
+h2 { font-size:15px; color:var(--sub); font-weight:600; margin:20px 16px 6px; }
+.pane { padding:0 16px; min-width:0; }
+.card { background:var(--card); border-radius:14px; overflow:hidden; margin:0; padding:0; list-style:none; }
+.row, .card > button, .card > a { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; min-height:46px; padding:6px 16px; }
+.card > * + * { border-top:1px solid var(--line); }
+input { flex:1; min-width:0; min-height:34px; border:0; background:none; color:inherit; font:inherit; text-align:right; border-radius:6px; }
+input::placeholder { color:var(--sub); }
+button { font:inherit; border:0; background:none; color:var(--tint); text-align:left; cursor:pointer; }
+/* Floats at the bottom of the screen until you scroll down to its own place in the form. */
+.floating { position:sticky; bottom:max(12px, env(safe-area-inset-bottom)); z-index:1; display:flex; border:1px solid var(--line); box-shadow:0 4px 18px rgb(0 0 0 / .22); }
+.floating > button { flex:1 1 auto; width:auto; justify-content:center; text-align:center; padding:6px 10px; }
+.floating > * + * { border-top:0; border-left:1px solid var(--line); }
+.clear { margin-top:12px; }
+button.main { font-weight:600; } button.danger { color:var(--red); }
+a { color:var(--tint); text-decoration:none; }
+:focus-visible { outline:2px solid var(--tint); outline-offset:-2px; }
+.note { font-size:13px; color:var(--sub); margin:8px 16px 0; }
+.strong { font-weight:600; } .value, .peak { font-variant-numeric:tabular-nums; }
+.value { user-select:text; -webkit-user-select:text; }
+.peak { display:grid; grid-template-columns:1fr auto; gap:2px 12px; padding:10px 16px; }
+.charge { font-weight:600; text-align:right; } .sub { font-size:15px; color:var(--sub); } .end { text-align:right; }
+#problem { color:var(--red); padding:14px 16px; margin-top:20px; }
+#empty { text-align:center; color:var(--sub); padding:24px 16px 0; margin:0; }
+#results { scroll-margin-top: env(safe-area-inset-top); }
+/* Equal halves of the full screen width keep the gap on iPhone Duo's fold. */
+@media (min-width: 640px) {
+  main { display:grid; grid-template-columns:1fr 1fr; align-items:start; }
+  .about { grid-column:1; }
+  #results { grid-column:2; grid-row:1 / span 2; position:sticky; top:env(safe-area-inset-top); max-height:100dvh; overflow-y:auto; padding-bottom:20px; }
+  #empty { padding-top:120px; }
+}
