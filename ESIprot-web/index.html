@@ -25,13 +25,10 @@
       <label class="row"><span>Minimum</span><input id="min" inputmode="numeric" autocomplete="off" value="1"></label>
       <label class="row"><span>Maximum</span><input id="max" inputmode="numeric" autocomplete="off" value="100"></label>
     </div>
-    <h2>Actions</h2>
-    <div class="card floating">
-      <button class="main" type="submit">Calculate MW</button>
-      <button type="button" id="example">Use example peaks</button>
-    </div>
-    <div class="card clear">
-      <button type="button" id="clear" class="danger">Clear</button>
+    <div class="bar" role="group" aria-label="Actions">
+      <button class="main" type="submit" aria-label="Calculate MW"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg><span>Calculate MW</span></button>
+      <button type="button" id="example" aria-label="Use example peaks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8M9.5 3v14.5a2.5 2.5 0 0 0 5 0V3M9.5 11h5"/></svg><span>Example</span></button>
+      <button type="button" id="clear" class="danger" aria-label="Clear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg><span>Clear</span></button>
     </div>
   </form>
   <section id="results" class="pane" aria-live="polite">

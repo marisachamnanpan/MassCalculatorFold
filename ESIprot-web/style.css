@@ -4,7 +4,7 @@
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-bottom:80px; }
 body { margin:0; background:var(--bg); color:var(--text); font:17px/1.35 -apple-system, system-ui, sans-serif;
-  padding: max(12px, env(safe-area-inset-top)) env(safe-area-inset-right) max(20px, env(safe-area-inset-bottom)) env(safe-area-inset-left); }
+  padding: max(12px, env(safe-area-inset-top)) env(safe-area-inset-right) calc(72px + env(safe-area-inset-bottom)) env(safe-area-inset-left); }
 h1 { font-size:32px; margin:8px 16px 0; }
 h2 { font-size:15px; color:var(--sub); font-weight:600; margin:20px 16px 6px; }
 .pane { padding:0 16px; min-width:0; }
@@ -14,11 +14,23 @@ h2 { font-size:15px; color:var(--sub); font-weight:600; margin:20px 16px 6px; }
 input { flex:1; min-width:0; min-height:34px; border:0; background:none; color:inherit; font:inherit; text-align:right; border-radius:6px; }
 input::placeholder { color:var(--sub); }
 button { font:inherit; border:0; background:none; color:var(--tint); text-align:left; cursor:pointer; }
-/* Floats at the bottom of the screen until you scroll down to its own place in the form. */
-.floating { position:sticky; bottom:max(12px, env(safe-area-inset-bottom)); z-index:1; display:flex; border:1px solid var(--line); box-shadow:0 4px 18px rgb(0 0 0 / .22); }
-.floating > button { flex:1 1 auto; width:auto; justify-content:center; text-align:center; padding:6px 10px; }
-.floating > * + * { border-top:0; border-left:1px solid var(--line); }
-.clear { margin-top:12px; }
+/* The action bar stays at the bottom of the screen while the page scrolls. */
+.bar { position:fixed; left:0; right:0; bottom:0; z-index:1; display:flex; gap:8px; background:var(--bg); border-top:1px solid var(--line);
+  padding:6px calc(16px + env(safe-area-inset-right)) max(8px, calc(env(safe-area-inset-bottom) - 20px)) calc(16px + env(safe-area-inset-left)); }
+.bar > button { min-height:40px; padding:0 14px; border-radius:20px; text-align:center; background:var(--card); white-space:nowrap; }
+.bar > .main { flex:1; background:#0066d6; color:#fff; }
+.bar > .danger { background:color-mix(in srgb, var(--red) 16%, transparent); }
+.bar > button:active { opacity:.6; }
+.bar :focus-visible { outline-offset:2px; }
+.bar svg { display:none; width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+/* Hidden while the on-screen keyboard is up, to leave room for the peaks. */
+.typing .bar { display:none; }
+/* iPhone Duo, folded or open: icons in the strip under the clock. */
+.side .bar { left:auto; right:0; width:env(safe-area-inset-right); flex-direction:column; align-items:center; gap:10px; background:none; border:0; padding:0 10px max(20px, env(safe-area-inset-bottom)) 0; }
+.side .bar > button { flex:none; display:grid; place-items:center; width:46px; height:46px; padding:0; border-radius:50%; background:var(--card); }
+.side .bar > .main { background:#0066d6; }
+.side .bar svg { display:block; }
+.side .bar span { display:none; }
 button.main { font-weight:600; } button.danger { color:var(--red); }
 a { color:var(--tint); text-decoration:none; }
 :focus-visible { outline:2px solid var(--tint); outline-offset:-2px; }
@@ -34,6 +46,7 @@ a { color:var(--tint); text-decoration:none; }
 @media (min-width: 640px) {
   main { display:grid; grid-template-columns:1fr 1fr; align-items:start; }
   .about { grid-column:1; }
+  .bar { right:50%; padding-right:16px; }
   #results { grid-column:2; grid-row:1 / span 2; position:sticky; top:env(safe-area-inset-top); max-height:100dvh; overflow-y:auto; padding-bottom:20px; }
   #empty { padding-top:120px; }
 }

@@ -1,6 +1,6 @@
 "use strict";
 // Change the version whenever any file changes, so phones pick up the update.
-const CACHE = "esiprot-v2";
+const CACHE = "esiprot-v6";
 const FILES = ["./", "calc.js", "app.js", "style.css", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "LICENSE.txt"];
 
 self.addEventListener("install", e => e.waitUntil(

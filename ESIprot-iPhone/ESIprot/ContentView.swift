@@ -11,10 +11,8 @@ struct ContentView: View {
     @FocusState private var focus: Int?
     @Environment(\.horizontalSizeClass) private var widthClass
 
+    // iPhone Duo, folded or open: the buttons go in the strip under the clock.
     @Environment(\.hasSideStrip) private var hasSideStrip
-
-    // Folded iPhone Duo: the buttons go in the strip under the camera and clock.
-    private var usesSideStrip: Bool { hasSideStrip && !isWide }
 
     // Regular width covers iPhone Duo's inner display, iPad and large iPhones in landscape.
     private var isWide: Bool { widthClass == .regular }
@@ -76,11 +74,11 @@ struct ContentView: View {
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 // Hidden while typing, to leave room for the peaks. Done brings it back.
-                if focus == nil && !usesSideStrip { actionBar(scroller, bottomInset: bottomInset) }
+                if focus == nil && !hasSideStrip { actionBar(scroller, bottomInset: bottomInset) }
             }
             .toolbar {
                 #if os(iOS)
-                if focus == nil && usesSideStrip {
+                if focus == nil && hasSideStrip {
                     // The system moves bottom bar items into the side strip.
                     ToolbarItemGroup(placement: .bottomBar) {
                         Button("Calculate MW", systemImage: "equal") { calculate(scroller) }

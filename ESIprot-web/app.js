@@ -50,12 +50,30 @@ $("form").addEventListener("submit", e => {
     $("problem").hidden = false;
   }
   // In one column the results sit below the form, so bring them into view.
-  if (!matchMedia("(min-width: 640px)").matches) $("results").scrollIntoView({ behavior: "smooth", block: "start" });
+  // Not smoothly: iOS web apps then leave the fixed buttons at the wrong height.
+  if (!matchMedia("(min-width: 640px)").matches) $("results").scrollIntoView({ block: "start" });
 });
 allInputs.forEach(e => e.addEventListener("input", () => { save(); showEmpty(); }));
 $("example").addEventListener("click", () => setPeaks(EXAMPLE));
 $("clear").addEventListener("click", () => setPeaks([]));
 restore();
+
+const root = document.documentElement;
+const installed = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+function adapt() {
+  // The keyboard shrinks the visible area but not the page. Multiplying by scale ignores pinch zoom.
+  const v = window.visualViewport;
+  root.classList.toggle("typing", !!v && allInputs.includes(document.activeElement) && v.height * v.scale < root.clientHeight - 150);
+  // A wide inset on the right only is iPhone Duo's side strip. Other iPhones on their side have one at each end.
+  // In a browser tab, Safari's own buttons fill it.
+  const inset = getComputedStyle(document.body);
+  root.classList.toggle("side", installed && parseFloat(inset.paddingRight) >= 60 && parseFloat(inset.paddingLeft) < 20);
+}
+window.visualViewport?.addEventListener("resize", adapt);
+addEventListener("resize", adapt);
+document.addEventListener("focusin", adapt);
+document.addEventListener("focusout", () => setTimeout(adapt));
+adapt();
 
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js")
