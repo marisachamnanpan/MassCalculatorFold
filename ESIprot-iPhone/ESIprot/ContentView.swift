@@ -250,7 +250,8 @@ struct ContentView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .background(.bar)
+        // Not into the top safe area, where it would cover the title.
+        .background(.bar, ignoresSafeAreaEdges: .horizontal)
         .overlay(alignment: .bottom) { Divider() }
         .accessibilityHint("Shows the details")
     }
@@ -294,7 +295,7 @@ struct ContentView: View {
         }
         if let result = evaluation.result {
             Section("Result") {
-                LabeledContent("Molecular weight", value: "\(format(result.mass)) Da").bold()
+                LabeledContent("Molecular weight", value: "\(format(result.mass)) Da").bold().id("output")
                 LabeledContent("Std. deviation", value: "\(format(result.deviation)) Da")
                 if let label = evaluation.label {
                     VStack(alignment: .leading, spacing: 6) {
@@ -303,7 +304,6 @@ struct ContentView: View {
                     }
                 } else { fitBadge }
             }
-            .id("output")
             .textSelection(.enabled)
         }
         if let advice = evaluation.advice { adviceSection(advice) }

@@ -2,7 +2,15 @@
 
 ESIprot calculates a protein's molecular weight from ESI-MS peaks (m/z). It works offline, as a web app and an iPhone app.
 
-> **Status:** these are proposals. Nothing below has been built yet.
+> **Status (iPhone app)**
+>
+> | Phase | Status | Branch |
+> |---|---|---|
+> | 1 | ✅ Built. The limits still need checking on real samples | `phase-1-trust-and-entry` |
+> | 2 | 🧩 Charts and calculations built, not on the screen yet | `phase-2-see-the-data` |
+> | 3 | 🧩 Saving, export and report built, not on the screen yet | `phase-3-save-and-share` |
+>
+> The web app has none of this yet.
 
 ## The plan at a glance
 
@@ -15,9 +23,9 @@ Build each phase in the iPhone app first. The web app is not a priority for now.
 
 ## Why change it?
 
-A wrong result currently looks the same as a right one:
+Before Phase 1, a wrong result looked the same as a right one, and it still does in the web app:
 
-| Input | Result | SD | Warning shown today |
+| Input | Result | SD | Warning shown |
 |---|---|---|---|
 | ✅ Example peaks | 14,178.29 Da | 0.57 | Not needed |
 | ❌ One peak left out (1290.0) | **10,908.70 Da** | 297.25 | None |
@@ -44,13 +52,13 @@ On a phone, keep the mass and fit label visible while peaks are edited.
 
 | ☐ | Task | Done when |
 |---|---|---|
-| ☐ | **1.0 Settings file** | The iPhone app reads its limits from [`massspecjudgment.json`](#settings-file-task-10), with no limits written in the code. The web app follows later |
-| ☐ | **1.1 Fit label** | Every result shows Good, Check or Poor using the [proposed limits](#proposed-limits), with a short reason, and words and an icon as well as colour |
-| ☐ | **1.2 Worst-fitting peak** | The typo test points to peak 3 |
-| ☐ | **1.3 Missing-peak warning** | The left-out peak test suggests a peak near m/z 1290 |
-| ☐ | **1.4 Paste a column** | A pasted list fills the peaks and is sorted from low to high |
-| ☐ | **1.5 Add peak button** | Starts with a few rows and allows more than nine |
-| ☐ | **1.6 Live results** | Results update while typing, and errors appear beside the relevant box |
+| ✅ | **1.0 Settings file** | The iPhone app reads its limits from [`massspecjudgment.json`](#settings-file-task-10), with no limits written in the code. The web app follows later |
+| ✅ | **1.1 Fit label** | Every result shows Good, Check or Poor using the [proposed limits](#proposed-limits), with a short reason, and words and an icon as well as colour |
+| ✅ | **1.2 Worst-fitting peak** | The typo test points to peak 3 |
+| ✅ | **1.3 Missing-peak warning** | The left-out peak test suggests a peak near m/z 1290 |
+| ✅ | **1.4 Paste a column** | A pasted list fills the peaks and is sorted from low to high |
+| ✅ | **1.5 Add peak button** | Starts with a few rows and allows more than nine |
+| ✅ | **1.6 Live results** | Results update while typing, and errors appear beside the relevant box |
 
 ## Phase 2: See the data
 
@@ -89,7 +97,9 @@ Charge of peak 1    SD (Da)
 | Calculation | [calc.js](ESIprot-web/calc.js) | [Deconvolution.swift](ESIprot-iPhone/ESIprot/Deconvolution.swift) |
 | Screen and behaviour | [index.html](ESIprot-web/index.html), [app.js](ESIprot-web/app.js) | [ContentView.swift](ESIprot-iPhone/ESIprot/ContentView.swift) |
 | Styling | [style.css](ESIprot-web/style.css) | In `ContentView.swift` |
-| Limits (planned) | `ESIprot-web/massspecjudgment.json` | `ESIprot-iPhone/ESIprot/massspecjudgment.json` |
+| Limits | Not yet | [massspecjudgment.json](ESIprot-iPhone/ESIprot/massspecjudgment.json) |
+| Fit label and suggestions | Not yet | [FitJudge.swift](ESIprot-iPhone/ESIprot/FitJudge.swift) |
+| Reading typed and pasted peaks | In `calc.js`, one value per box | [PeakParser.swift](ESIprot-iPhone/ESIprot/PeakParser.swift), [Evaluation.swift](ESIprot-iPhone/ESIprot/Evaluation.swift) |
 | Offline support | [sw.js](ESIprot-web/sw.js) | Built in |
 
 To run the web app, use this command from the project folder, then open <http://localhost:8000>:
@@ -98,7 +108,11 @@ To run the web app, use this command from the project folder, then open <http://
 python3 -m http.server 8000 --directory ESIprot-web
 ```
 
-For iPhone, open `ESIprot-iPhone/ESIprot.xcodeproj` in Xcode.
+For iPhone, open `ESIprot-iPhone/ESIprot.xcodeproj` in Xcode. To check the iPhone calculations on a Mac without a simulator, run this from the project folder:
+
+```bash
+sh tests/run.sh
+```
 
 ## Watch out for
 
@@ -132,7 +146,7 @@ Charge range 1–100. The first three rows are what the app gives today; the las
 
 ### Settings file (task 1.0)
 
-Keep the limits in `massspecjudgment.json`, so they can be changed without editing the code. **This file doesn't exist yet.** Create it with these values:
+Keep the limits in `massspecjudgment.json`, so they can be changed without editing the code. The iPhone app has it in its `ESIprot` folder, with these values:
 
 ```json
 {
@@ -206,13 +220,13 @@ Expected labels for the example data:
 Suggest a missing peak only when all of these are true:
 
 - at least 3 peaks were entered
-- the result isn't already Good
+- the peaks don't already agree to within `goodMaxPpm`
 - allowing one gap brings the SD to 100 ppm or less
 - allowing one gap makes the SD at least 5× smaller
 
 ### Worst-fitting peak (task 1.2)
 
-Point to one peak as a likely typo only when no missing peak was found and leaving that peak out, with its charge position kept, meets the `worstPeak` limits. With only 3 peaks, two would remain, which is too few to say which one is wrong.
+Point to one peak as a likely typo only when the peaks don't already agree to within `goodMaxPpm`, no missing peak was found, and leaving that peak out, with its charge position kept, meets the `worstPeak` limits. With only 3 peaks, two would remain, which is too few to say which one is wrong.
 
 ### Commas in numbers (task 1.4)
 
