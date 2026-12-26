@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "status": "Starting values from simulations, not validated on real samples",
+  "fitLabel": {
+    "goodMaxPpm": 100,
+    "checkMaxPpm": 500,
+    "goodMinPeaks": 3,
+    "goodMinNextBestRatio": 5
+  },
+  "missingPeak": {
+    "minPeaks": 3,
+    "maxPpm": 100,
+    "minImprovementRatio": 5
+  },
+  "worstPeak": {
+    "minPeaks": 4,
+    "maxPpm": 100,
+    "minImprovementRatio": 5
+  }
+}
